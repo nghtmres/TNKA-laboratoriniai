@@ -1,0 +1,221 @@
+{
+  "id": "OZ-03",
+  "source": "“I’m not feeling well,” said the Scarecrow, with a smile, “for it is very tedious being perched up here night and day to scare away crows.” “Can’t you get down?” asked Dorothy. “No, for this pole is stuck up my back. If you will please take away the pole I shall be greatly obliged to you.” Dorothy reached up both arms and lifted the figure off the pole, for, being stuffed with straw, it was quite light. “Thank you very much,” said the Scarecrow, when he had been set down on the ground. “I feel like a new man.” Dorothy was puzzled at this, for it sounded queer to hear a stuffed man speak, and to see him bow and walk along beside her. “Who are you?” asked the Scarecrow when he had stretched himself and yawned. “And where are you going?” “My name is Dorothy,” said the girl, “and I am going to the Emerald City, to ask the Great Oz to send me back to Kansas.” “Where is the Emerald City?” he inquired. “And who is Oz?” “Why, don’t you know?” she returned, in surprise. “No, indeed. I don’t know anything. You see, I am stuffed, so I have no brains at all,” he answered sadly. “Oh,” said Dorothy, “I’m awfully sorry for you.” “Do you think,” he asked, “if I go to the Emerald City with you, that Oz would give me some brains?” “I cannot tell,” she returned, “but you may come with me, if you like. If Oz will not give you any brains you will be no worse off than you are now.”",
+  "reference": "Dorothy lifts the Scarecrow off a pole so he can move. She is going to the Emerald City to ask Oz to send her home to Kansas. The Scarecrow wants brains, and Dorothy allows him to come but does not promise Oz will help.",
+  "facts": [
+    "The pole prevents the Scarecrow from getting down.",
+    "Dorothy lifts him off the pole.",
+    "Dorothy wants Oz to send her to Kansas.",
+    "The Scarecrow wants brains.",
+    "Dorothy permits him to join but promises no result from Oz."
+  ],
+  "outputs": {
+    "lead2": "“I’m not feeling well,” said the Scarecrow, with a smile, “for it is very tedious being perched up here night and day to scare away crows.” “Can’t you get down?” asked Dorothy.",
+    "embedding": "“My name is Dorothy,” said the girl, “and I am going to the Emerald City, to ask the Great Oz to send me back to Kansas.” “Do you think,” he asked, “if I go to the Emerald City with you, that Oz would give me some brains?”",
+    "generative": "the Scarecrow was set down on the ground and stuffed with straw. the figure was lifted off the pole, for being stuffed with straw. the scarecrow said he feels like a new man."
+  },
+  "short_output": "the Scarecrow was set down on the ground and stuffed with straw. the figure was lifted off the pole, for being stuffed with straw",
+  "metrics": {
+    "lead2": {
+      "rouge1": 0.25641025641025644,
+      "rouge2": 0.026315789473684213,
+      "rougeL": 0.1794871794871795
+    },
+    "embedding": {
+      "rouge1": 0.46153846153846156,
+      "rouge2": 0.20224719101123595,
+      "rougeL": 0.3516483516483517
+    },
+    "generative": {
+      "rouge1": 0.28571428571428575,
+      "rouge2": 0.05333333333333333,
+      "rougeL": 0.15584415584415584
+    }
+  },
+  "model": {
+    "model": "google-t5/t5-small",
+    "revision": "df1b051c49625cf57a3d0d8d3863ed4d13564fe4",
+    "license": "Apache-2.0"
+  },
+  "model_sha256": "bd944e5f1b3ad9b70dd9d00010a517059e19265671076b8b0a4a58d9491842bc",
+  "data_sha256": "e3aba596d1daf09d75f5a6643a4e94864f2a3f4632b1bd7077f89d7a34998da5",
+  "conditions": {
+    "32": {
+      "metrics": {
+        "rouge1": 0.2638620366561543,
+        "rouge2": 0.05528168471068734,
+        "rougeL": 0.18335251349957232
+      },
+      "runtime": {
+        "seconds": 4.022078749956563,
+        "truncated": 0,
+        "batch_size": 4,
+        "max_input_tokens": 512,
+        "max_new_tokens": 32,
+        "num_beams": 2,
+        "do_sample": false
+      },
+      "mean_words": 23.375
+    },
+    "64": {
+      "metrics": {
+        "rouge1": 0.30370114431540407,
+        "rouge2": 0.05950366424859489,
+        "rougeL": 0.19313707717706396
+      },
+      "runtime": {
+        "seconds": 5.574539917055517,
+        "truncated": 0,
+        "batch_size": 4,
+        "max_input_tokens": 512,
+        "max_new_tokens": 64,
+        "num_beams": 2,
+        "do_sample": false
+      },
+      "mean_words": 39.5
+    }
+  },
+  "note": "Actual generated outputs, not edited for fluency. Lithuanian explanations are paraphrases, not a published translation. Example hypothesis is retrospective illustration, not a preregistered prediction.",
+  "encoder": {
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "license": "Apache-2.0",
+    "dimensions": 384,
+    "max_tokens": 256,
+    "pooling": "attention-mask mean then L2 normalize"
+  },
+  "encoder_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "sentence_ranking": [
+    {
+      "index": 0,
+      "sentence": "“I’m not feeling well,” said the Scarecrow, with a smile, “for it is very tedious being perched up here night and day to scare away crows.”",
+      "score": 0.5636524558067322,
+      "selected": false
+    },
+    {
+      "index": 1,
+      "sentence": "“Can’t you get down?” asked Dorothy.",
+      "score": 0.7219898700714111,
+      "selected": false
+    },
+    {
+      "index": 2,
+      "sentence": "“No, for this pole is stuck up my back.",
+      "score": 0.5198127031326294,
+      "selected": false
+    },
+    {
+      "index": 3,
+      "sentence": "If you will please take away the pole I shall be greatly obliged to you.”",
+      "score": 0.4644773006439209,
+      "selected": false
+    },
+    {
+      "index": 4,
+      "sentence": "Dorothy reached up both arms and lifted the figure off the pole, for, being stuffed with straw, it was quite light.",
+      "score": 0.5206334590911865,
+      "selected": false
+    },
+    {
+      "index": 5,
+      "sentence": "“Thank you very much,” said the Scarecrow, when he had been set down on the ground.",
+      "score": 0.616574227809906,
+      "selected": false
+    },
+    {
+      "index": 6,
+      "sentence": "“I feel like a new man.”",
+      "score": 0.529496431350708,
+      "selected": false
+    },
+    {
+      "index": 7,
+      "sentence": "Dorothy was puzzled at this, for it sounded queer to hear a stuffed man speak, and to see him bow and walk along beside her.",
+      "score": 0.5909603834152222,
+      "selected": false
+    },
+    {
+      "index": 8,
+      "sentence": "“Who are you?” asked the Scarecrow when he had stretched himself and yawned.",
+      "score": 0.6555511951446533,
+      "selected": false
+    },
+    {
+      "index": 9,
+      "sentence": "“And where are you going?”",
+      "score": 0.6331701874732971,
+      "selected": false
+    },
+    {
+      "index": 10,
+      "sentence": "“My name is Dorothy,” said the girl, “and I am going to the Emerald City, to ask the Great Oz to send me back to Kansas.”",
+      "score": 0.7408342957496643,
+      "selected": true
+    },
+    {
+      "index": 11,
+      "sentence": "“Where is the Emerald City?” he inquired.",
+      "score": 0.6161520481109619,
+      "selected": false
+    },
+    {
+      "index": 12,
+      "sentence": "“And who is Oz?”",
+      "score": 0.7010769844055176,
+      "selected": false
+    },
+    {
+      "index": 13,
+      "sentence": "“Why, don’t you know?” she returned, in surprise.",
+      "score": 0.6122207641601562,
+      "selected": false
+    },
+    {
+      "index": 14,
+      "sentence": "“No, indeed.",
+      "score": 0.5916739106178284,
+      "selected": false
+    },
+    {
+      "index": 15,
+      "sentence": "I don’t know anything.",
+      "score": 0.31260013580322266,
+      "selected": false
+    },
+    {
+      "index": 16,
+      "sentence": "You see, I am stuffed, so I have no brains at all,” he answered sadly.",
+      "score": 0.47528502345085144,
+      "selected": false
+    },
+    {
+      "index": 17,
+      "sentence": "“Oh,” said Dorothy, “I’m awfully sorry for you.”",
+      "score": 0.6953333616256714,
+      "selected": false
+    },
+    {
+      "index": 18,
+      "sentence": "“Do you think,” he asked, “if I go to the Emerald City with you, that Oz would give me some brains?”",
+      "score": 0.7689948081970215,
+      "selected": true
+    },
+    {
+      "index": 19,
+      "sentence": "“I cannot tell,” she returned, “but you may come with me, if you like.",
+      "score": 0.5797194838523865,
+      "selected": false
+    },
+    {
+      "index": 20,
+      "sentence": "If Oz will not give you any brains you will be no worse off than you are now.”",
+      "score": 0.5210564732551575,
+      "selected": false
+    }
+  ],
+  "selected_sentence_indices": [
+    10,
+    18
+  ],
+  "selection_rule": "Normalized mean of sentence embeddings;cosine;top2;restore original order."
+}
