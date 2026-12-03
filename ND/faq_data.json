@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "intent": "pristatymo_trukme",
+    "variants": [
+      "Kiek laiko trunka prekių pristatymas?",
+      "Koks yra standartinis siuntų pristatymo terminas?",
+      "Per kiek darbo dienų išsiunčiate prekes?"
+    ],
+    "answer": "Standartinis prekių pristatymas per kurjerį arba į paštomatą trunka 1–3 darbo dienas nuo užsakymo patvirtinimo."
+  },
+  {
+    "id": 2,
+    "intent": "pristatymo_kaina",
+    "variants": [
+      "Kokia yra pristatymo kaina?",
+      "Koks mokestis taikomas už prekių pristatymą?",
+      "Nuo kokios krepšelio sumos pristatymas nieko nekainuoja?"
+    ],
+    "answer": "Pristatymas į paštomatą kainuoja 2,99 EUR, per kurjerį – 4,99 EUR. Užsakymams virš 50 EUR pristatymas nemokamas."
+  },
+  {
+    "id": 3,
+    "intent": "prekes_grazinimas",
+    "variants": [
+      "Kaip galiu grąžinti nepatikusią ar netikusią prekę?",
+      "Kokia yra prekių grąžinimo tvarka?",
+      "Per kiek dienų galima grąžinti įsigytą prekę?"
+    ],
+    "answer": "Prekes galite grąžinti per 14 kalendorinių dienų nuo gavimo dienos, užpildę grąžinimo formą savo paskyroje ir išsiuntę per paštomatą."
+  },
+  {
+    "id": 4,
+    "intent": "pinigu_grazinimas",
+    "variants": [
+      "Per kiek laiko grąžinami pinigai už grąžintas prekes?",
+      "Koks yra pinigų grąžinimo terminas po prekės gavimo sandėlyje?",
+      "Per kiek darbo dienų pervedami pinigai už grąžinimą?"
+    ],
+    "answer": "Pinigai į jūsų banko sąskaitą grąžinami per 5 darbo dienas nuo tos dienos, kai grąžinta prekė pasiekia mūsų sandėlį."
+  },
+  {
+    "id": 5,
+    "intent": "apmokejimo_budai",
+    "variants": [
+      "Kokie atsiskaitymo ir apmokėjimo būdai galimi?",
+      "Kokiais būdais galima apmokėti užsakymą?",
+      "Ar priimate atsiskaitymus kortele arba grynaisiais?"
+    ],
+    "answer": "Galite atsiskaityti per elektroninę bankininkystę (Swedbank, SEB, Luminor, Revolut), banko kortele (Visa, Mastercard) arba grynaisiais atsiimant prekę."
+  },
+  {
+    "id": 6,
+    "intent": "garantija",
+    "variants": [
+      "Ar prekėms suteikiama garantija?",
+      "Kiek mėnesių galioja gamintojo garantija?",
+      "Kokių dokumentų reikia garantiniam aptarnavimui?"
+    ],
+    "answer": "Visai elektronikai ir buitinei technikai suteikiama 24 mėnesių gamintojo garantija. Garantiniam aptarnavimui būtinas pirkimo čekis arba sąskaita faktūra."
+  },
+  {
+    "id": 7,
+    "intent": "siuntos_sekimas",
+    "variants": [
+      "Kaip galiu sekti savo užsakymo būseną ir siuntą?",
+      "Kur rasti siuntos sekimo numerį?",
+      "Kaip patikrinti, kur šiuo metu keliauja užsakymas?"
+    ],
+    "answer": "Išsiuntus užsakymą, el. paštu ir SMS žinute atsiunčiame siuntos sekimo nuorodą su kurjerio arba paštomato sekimo numeriu."
+  },
+  {
+    "id": 8,
+    "intent": "uzsakymo_atsaukimas",
+    "variants": [
+      "Ar galima atšaukti arba pakeisti jau pateiktą užsakymą?",
+      "Ką daryti, jei suklydau pildydamas užsakymą ir noriu jį koreguoti?",
+      "Ar įmanoma nutraukti dar neišsiųstą užsakymą?"
+    ],
+    "answer": "Užsakymą galima atšaukti arba koreguoti, kol jis dar nėra perduotas kurjeriui. Norėdami tai padaryti, kuo skubiau susisiekite su klientų aptarnavimu."
+  },
+  {
+    "id": 9,
+    "intent": "atsiemimas_vietoje",
+    "variants": [
+      "Ar turite fizinę parduotuvę ir ar galima atsiimti vietoje?",
+      "Kur yra jūsų prekių atsiėmimo punktas?",
+      "Ar galima užsakymą atsiimti patiems be pristatymo mokesčio?"
+    ],
+    "answer": "Taip, turime fiktyvų pavyzdinį atsiėmimo punktą Vilniuje, Pavyzdžių g. 10. Atsiėmimas vietoje yra nemokamas, paruošus užsakymą informuojame SMS žinute."
+  },
+  {
+    "id": 10,
+    "intent": "nuolaidos_kodas",
+    "variants": [
+      "Kaip pritaikyti nuolaidos kodą krepšelyje?",
+      "Kur įvesti nuolaidos kuponą prieš apmokėjimą?",
+      "Kaip panaudoti akcijos kodą darant užsakymą?"
+    ],
+    "answer": "Nuolaidos kodą įveskite pirkinių krepšelio lange esančiame laukelyje „Nuolaidos kodas“ ir paspauskite mygtuką „Taikyti“ prieš apmokėjimą."
+  }
+]
