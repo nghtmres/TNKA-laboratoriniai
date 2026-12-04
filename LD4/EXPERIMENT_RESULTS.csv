@@ -1,0 +1,11 @@
+split,condition,n_questions,n_answerable,n_unanswerable,retrieval_correct,retrieval_total,em_correct,em_total,abstention_correct,abstention_total,unsupported_count,unsupported_total,incomplete_count,incomplete_total,notes
+validation,no_source,200,158,42,,,56,200,37,42,5,42,0,200,
+validation,correct_card,200,158,42,,,199,200,42,42,0,42,0,200,
+validation,retrieved_card,200,158,42,60,200,153,200,22,42,20,42,0,200,title_only=True
+validation,training_majority,200,158,42,,,98,200,11,42,31,42,0,200,
+validation,field_reading_rule,200,158,42,59,200,154,200,21,42,21,42,0,200,
+test,no_source,100,75,25,,,37,100,23,25,2,25,0,100,
+test,correct_card,100,75,25,,,99,100,25,25,0,25,0,100,
+test,retrieved_card,100,75,25,20,100,60,100,8,25,17,25,0,100,title_only=True
+test,training_majority,100,75,25,,,49,100,8,25,17,25,0,100,
+test,field_reading_rule,100,75,25,20,100,60,100,8,25,17,25,0,100,

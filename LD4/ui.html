@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <title>L4 · Mano GPT asistentas</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 28px auto; padding: 0 16px; color: #1f2937; }
+    h1 { margin-bottom: 6px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; background: #f3f4f6; padding: 14px; border-radius: 8px; }
+    label { display: flex; flex-direction: column; font-weight: 600; font-size: 14px; }
+    input, select, button { font: inherit; padding: 8px 10px; margin-top: 4px; border: 1px solid #d1d5db; border-radius: 6px; }
+    input { width: 340px; }
+    button { background: #2563eb; color: white; border: none; cursor: pointer; font-weight: 600; padding: 9px 18px; }
+    button:hover { background: #1d4ed8; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-top: 16px; background: #fff; }
+    .answer-box { font-size: 22px; font-weight: 700; color: #111827; margin: 6px 0; }
+    .warn { color: #b45309; background: #fef3c7; padding: 6px 10px; border-radius: 6px; display: inline-block; font-size: 14px; }
+    .err { color: #b91c1c; background: #fee2e2; padding: 10px; border-radius: 6px; margin-top: 16px; }
+    .steps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .step { background: #eff6ff; border: 1px solid #bfdbfe; padding: 5px 10px; border-radius: 999px; font-size: 13px; }
+    pre { background: #f9fafb; border: 1px solid #e5e7eb; padding: 10px; border-radius: 6px; white-space: pre-wrap; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 8px; text-align: left; }
+    .note { font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <h1>L4 · Mano GPT asistentas</h1>
+  <div class="controls">
+    <label>Dokumentas / raktažodžiai
+      <input id="keywords" placeholder="Pvz., inspect.classify_class_attrs">
+    </label>
+    <label>Klausimas
+      <select id="field"></select>
+    </label>
+    <label>Režimas
+      <select id="mode">
+        <option value="retrieval">Su LSA paieška (Top-1)</option>
+        <option value="no_source">Be šaltinio (tuščias kontekstas)</option>
+      </select>
+    </label>
+    <button id="run">Atsakyti</button>
+  </div>
+  <div id="result"></div>
+
+  <script>
+    let cfg;
+    fetch('/config').then(r => r.json()).then(c => {
+      cfg = c;
+      if (c.examples && c.examples.length) {
+        document.querySelector('#keywords').value = c.examples[0].title;
+      }
+      for (const [k, v] of Object.entries(c.questions)) {
+        const o = document.createElement('option');
+        o.value = k;
+        o.textContent = v[c.lang === 'EN' ? 0 : 1];
+        document.querySelector('#field').append(o);
+      }
+    });
+
+    document.querySelector('#run').onclick = async () => {
+      const box = document.querySelector('#result');
+      box.innerHTML = '<p>Vykdoma...</p>';
+      try {
+        const r = await fetch('/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            keywords: document.querySelector('#keywords').value,
+            field: document.querySelector('#field').value,
+            mode: document.querySelector('#mode').value
+          })
+        });
+        const data = await r.json();
+        if (!r.ok || data.error) {
+          box.innerHTML = `<div class="err"><strong>Klaida:</strong> ${escapeHtml(data.error || 'Nežinoma serverio klaida')}</div>`;
+          return;
+        }
+        renderResult(data);
+      } catch (e) {
+        box.innerHTML = `<div class="err"><strong>Tinklo klaida:</strong> ${escapeHtml(String(e))}</div>`;
+      }
+    };
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderResult(data) {
+      const box = document.querySelector('#result');
+      let statusHtml = '';
+      if (data.answer === 'unknown') {
+        statusHtml = '<div class="warn">Informacijos pateiktame kontekste nėra (<code>unknown</code>).</div>';
+      } else if (!data.eos) {
+        statusHtml = '<div class="warn">Įspėjimas: generavimas nepasiekė pabaigos žymeklio (&lt;eos&gt;).</div>';
+      }
+
+      const stepsHtml = (data.steps || []).map((s, idx) => `<span class="step">${idx + 1}. ${escapeHtml(s)}</span>`).join('');
+      const candidatesHtml = (data.ranked || []).map((item, idx) => `
+        <tr>
+          <td>#${idx + 1}</td>
+          <td>${escapeHtml(item.title)}</td>
+          <td><code>${item.score.toFixed(4)}</code></td>
+          <td><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Atverti šaltinį</a></td>
+        </tr>
+      `).join('');
+
+      box.innerHTML = `
+        <div class="card">
+          <div><strong>GPT atsakymas:</strong></div>
+          <div class="answer-box">${escapeHtml(data.answer)}</div>
+          ${statusHtml}
+          <p class="note">Parametrai: ${data.parameters} | Paieška: ${data.search_ms.toFixed(2)} ms | Generavimas: ${data.generation_ms.toFixed(2)} ms</p>
+        </div>
+
+        <div class="card">
+          <strong>Vykdymo etapai (užklausa → paieška → kontekstas → GPT atsakymas):</strong>
+          <div class="steps">${stepsHtml}</div>
+          <p style="margin-top:10px"><strong>Suformuota užklausa:</strong> ${escapeHtml(data.question)}</p>
+        </div>
+
+        <div class="card">
+          <strong>Tikras modeliui perduotas kontekstas:</strong>
+          <pre>${escapeHtml(data.context || '[Tuščias kontekstas — režimas be šaltinio]')}</pre>
+        </div>
+
+        <div class="card">
+          <strong>Top-3 paieškos kandidatai:</strong>
+          <p class="note">Pastaba: panašumo balas (kosinusas) rodo užklausos ir dokumento tekstų artumą, o ne atsakymo teisingumo procentą.</p>
+          <table>
+            <thead><tr><th>Vieta</th><th>Dokumentas</th><th>Kosinuso balas</th><th>Šaltinio nuoroda</th></tr></thead>
+            <tbody>${candidatesHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
